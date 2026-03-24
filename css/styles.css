@@ -96,6 +96,7 @@ max-height:350px;
 object-fit:contain;
 margin:auto;
 display:block;
+image-rendering: pixelated;
 }
 
 /* GRAPH PLACEHOLDER */
