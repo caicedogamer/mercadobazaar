@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "redirect": "/html/index.html"
+    }
+  ],
+  "responseOverrides": {
+    "404": {
+      "redirect": "/html/index.html"
+    }
+  }
+}
