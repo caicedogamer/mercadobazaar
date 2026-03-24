@@ -113,7 +113,7 @@ function render(list) {
         ${item.tier}
       </span>
       <h3>
-        <a href="item.html?item=${encodeURIComponent(item.id)}&type=auction">${item.displayName}</a>
+        <a href="/html/item.html?item=${encodeURIComponent(item.id)}&type=auction">${item.displayName}</a>
         ${binTag}
       </h3>
       <p class="price-buy">Bid: ${API.fmt(item.bid)} coins</p>

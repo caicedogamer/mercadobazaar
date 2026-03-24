@@ -305,7 +305,7 @@ async function loadItem() {
         <p>Could not load data for <strong>${API.idToDisplayName(itemId)}</strong>.</p>
         <p style="margin-top:10px">
           ${!API.hasKey()
-            ? `<a href="index.html" style="color:#4caf50">← Go back and enter your API key</a>`
+            ? `<a href="/html/index.html" style="color:#4caf50">← Go back and enter your API key</a>`
             : `<button onclick="loadItem()" style="padding:8px 20px;border:none;background:#4caf50;color:#fff;border-radius:6px;cursor:pointer">↺ Retry</button>`}
         </p>
       </div>`;
@@ -323,6 +323,6 @@ if (API.hasKey()) {
     <div class="item-error">
       <h3>No API Key</h3>
       <p>Please enter your Hypixel API key first.</p>
-      <a href="index.html" style="color:#4caf50;display:block;margin-top:12px">← Return to Market</a>
+      <a href="/html/index.html" style="color:#4caf50;display:block;margin-top:12px">← Return to Market</a>
     </div>`;
 }

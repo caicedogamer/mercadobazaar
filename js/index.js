@@ -100,7 +100,7 @@ function render(list) {
     const topSell = item.sellOrders?.[0];
 
     card.innerHTML = `
-      <h3><a href="item.html?item=${encodeURIComponent(item.id)}&type=bazaar">${item.displayName}</a></h3>
+      <h3><a href="/html/item.html?item=${encodeURIComponent(item.id)}&type=bazaar">${item.displayName}</a></h3>
       <p class="price-buy">Buy:  ${API.fmt(item.buy)} coins</p>
       <p class="price-sell">Sell: ${API.fmt(item.sell)} coins</p>
       <p class="profit">Profit: ${API.fmt(item.profit)} (${item.margin.toFixed(1)}%)</p>
