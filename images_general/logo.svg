@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" shape-rendering="crispEdges">
+
+  <!-- Background: dark stone block -->
+  <rect width="200" height="200" fill="#2b2b2b"/>
+
+  <!-- Stone border (pixel-style 4px inset frame) -->
+  <rect x="0"   y="0"   width="200" height="8"   fill="#555"/>
+  <rect x="0"   y="192" width="200" height="8"   fill="#555"/>
+  <rect x="0"   y="0"   width="8"   height="200" fill="#555"/>
+  <rect x="192" y="0"   width="8"   height="200" fill="#555"/>
+  <!-- inner shadow -->
+  <rect x="8"   y="8"   width="184" height="4"   fill="#444"/>
+  <rect x="8"   y="8"   width="4"   height="184" fill="#444"/>
+
+  <!-- Gold coin: pixel circle approximation (diamond shape rotated, Minecraft style) -->
+  <!-- Coin base layers (gold gradient via rectangles) -->
+  <rect x="72" y="24" width="56" height="8"  fill="#b8860b"/>
+  <rect x="64" y="32" width="72" height="8"  fill="#ffd700"/>
+  <rect x="56" y="40" width="88" height="8"  fill="#ffd700"/>
+  <rect x="52" y="48" width="96" height="8"  fill="#ffec5c"/>
+  <rect x="48" y="56" width="104" height="8" fill="#ffec5c"/>
+  <rect x="48" y="64" width="104" height="8" fill="#ffd700"/>
+  <rect x="48" y="72" width="104" height="8" fill="#ffd700"/>
+  <!-- "MB" letter pixels in dark on the coin -->
+  <!-- M: left stroke -->
+  <rect x="60" y="52" width="8" height="28" fill="#b8860b"/>
+  <!-- M: right stroke -->
+  <rect x="84" y="52" width="8" height="28" fill="#b8860b"/>
+  <!-- M: left diagonal down -->
+  <rect x="68" y="60" width="8" height="8"  fill="#b8860b"/>
+  <!-- M: right diagonal down -->
+  <rect x="76" y="60" width="8" height="8"  fill="#b8860b"/>
+  <!-- B: vertical -->
+  <rect x="100" y="52" width="8" height="28" fill="#b8860b"/>
+  <!-- B: top bar -->
+  <rect x="108" y="52" width="12" height="8" fill="#b8860b"/>
+  <!-- B: mid bar -->
+  <rect x="108" y="64" width="12" height="8" fill="#b8860b"/>
+  <!-- B: bottom bar -->
+  <rect x="108" y="72" width="12" height="8" fill="#b8860b"/>
+  <!-- B: top-right corner -->
+  <rect x="120" y="60" width="8" height="4" fill="#b8860b"/>
+  <!-- B: bottom-right corner -->
+  <rect x="120" y="68" width="8" height="8" fill="#b8860b"/>
+  <!-- coin bottom rows -->
+  <rect x="48" y="80" width="104" height="8" fill="#ffd700"/>
+  <rect x="52" y="88" width="96" height="8"  fill="#ffec5c"/>
+  <rect x="56" y="96" width="88" height="8"  fill="#ffd700"/>
+  <rect x="64" y="104" width="72" height="8" fill="#b8860b"/>
+  <rect x="72" y="112" width="56" height="8" fill="#8b6914"/>
+
+  <!-- "MercadoBazaar" text below coin -->
+  <text
+    x="100" y="144"
+    font-family="'Courier New', monospace"
+    font-size="13"
+    font-weight="bold"
+    fill="#ffd700"
+    text-anchor="middle"
+    letter-spacing="1"
+  >MercadoBazaar</text>
+
+  <!-- subtitle -->
+  <text
+    x="100" y="162"
+    font-family="'Courier New', monospace"
+    font-size="8"
+    fill="#aaaaaa"
+    text-anchor="middle"
+    letter-spacing="2"
+  >MARKET TRACKER</text>
+
+  <!-- small pixel decorations: green gem left -->
+  <rect x="20" y="88" width="8" height="8" fill="#4caf50"/>
+  <rect x="16" y="92" width="4" height="4" fill="#81c784"/>
+  <rect x="28" y="84" width="4" height="4" fill="#81c784"/>
+  <!-- small pixel decorations: red gem right -->
+  <rect x="172" y="88" width="8" height="8" fill="#ff5252"/>
+  <rect x="168" y="92" width="4" height="4" fill="#ff8a80"/>
+  <rect x="180" y="84" width="4" height="4" fill="#ff8a80"/>
+
+</svg>
