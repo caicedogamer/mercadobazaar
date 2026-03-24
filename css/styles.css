@@ -1,0 +1,198 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+/* NAVBAR */
+
+.nav{
+background:#222;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+}
+
+/* CONTAINER */
+
+.container{
+padding:20px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+min-height:380px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.card img{
+width:100%;
+height:auto;
+max-height:180px;
+object-fit:contain;
+margin-bottom:10px;
+image-rendering: pixelated;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+font-size:14px;
+margin:3px 0;
+}
+
+.price{
+font-weight:bold;
+color:#008000;
+font-size:16px;
+}
+
+/* LOOKUP BOX */
+
+.box{
+background:white;
+padding:25px;
+border-radius:12px;
+max-width:600px;
+margin:auto;
+text-align:center;
+}
+
+.box img{
+width:100%;
+height:auto;
+max-height:350px;
+object-fit:contain;
+margin:auto;
+display:block;
+}
+
+/* GRAPH PLACEHOLDER */
+
+.graph{
+height:300px;
+border:2px dashed #aaa;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:20px 0;
+background:#fafafa;
+}
+
+/* BUTTONS */
+
+.buttons button{
+margin:5px;
+padding:10px 15px;
+border:none;
+border-radius:6px;
+background:#0066cc;
+color:white;
+cursor:pointer;
+}
+
+.buttons button:hover{
+background:#004999;
+}
+
+#sortSelect{
+padding:8px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+/* =============================== */
+/* MOBILE SETTINGS */
+/* =============================== */
+
+@media (max-width: 768px) {
+
+/* ---------- GRID: 2 per row ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 15px;
+}
+
+.card {
+    padding: 18px;
+    font-size: 1rem;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- BIGGER SEARCH BAR ---------- */
+.search-box input {
+    font-size: 1.2rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.search-box button {
+    font-size: 1.2rem;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+/* ---------- BIGGER DROPDOWN ---------- */
+.sort-dropdown select {
+    font-size: 1.2rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.sort-dropdown button {
+    font-size: 1.2rem;
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+/* ---------- NAVBAR SPACING ---------- */
+.navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.navbar a {
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+}

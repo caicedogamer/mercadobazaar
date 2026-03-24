@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MercadoBazaar – Bazaar Market</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/minecraft.css">
+<link rel="stylesheet" href="../css/components.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- ── API KEY MODAL ──────────────────────────────────────────── -->
+<div class="key-overlay" id="keyOverlay">
+  <div class="key-box">
+    <h2>🔑 Hypixel API Key</h2>
+    <p class="subtitle">
+      Needed to load live Bazaar prices.<br>
+      Get yours in-game: <code>/api new</code>
+    </p>
+    <input
+      id="keyInput"
+      type="text"
+      placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      spellcheck="false"
+      autocomplete="off"
+    >
+    <button onclick="submitKey()">Connect to Hypixel</button>
+    <p class="fine-print">
+      Your key is stored only in your browser's localStorage.<br>
+      It is sent exclusively to api.hypixel.net.
+    </p>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ─────────────────────────────────────────────── -->
+<div class="nav">
+  <h2>MercadoBazaar</h2>
+  <div>
+    <a href="index.html">Top Daily</a>
+    <a href="auctions.html">Auctions</a>
+    <a href="about.html">About</a>
+  </div>
+</div>
+
+<!-- ── PAGE CONTENT ───────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <h1>Bazaar Market</h1>
+    <div class="topbar-controls">
+      <input id="search" type="text" placeholder="Search items…">
+      <select id="sortSelect">
+        <option value="profit">Sort by Profit</option>
+        <option value="margin">Sort by Margin %</option>
+        <option value="buy">Sort by Buy Price</option>
+        <option value="sell">Sort by Sell Price</option>
+        <option value="buyVol">Sort by Buy Volume</option>
+        <option value="sellVol">Sort by Sell Volume</option>
+        <option value="name">Alphabetical</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Live status -->
+  <div class="status-bar" id="statusBar" style="display:none">
+    <span id="statusText"></span>
+    <div class="status-actions">
+      <button class="status-btn" onclick="loadBazaar()">↺ Refresh</button>
+      <button class="status-btn" onclick="showKeyModal()">⚙ Change Key</button>
+    </div>
+  </div>
+
+  <!-- Result count -->
+  <div class="results-count" id="resultsCount" style="display:none"></div>
+
+  <!-- Loading / error state -->
+  <div id="loadingArea" class="loading-area" style="display:none">
+    <div class="spinner"></div>
+    <p>Loading Bazaar data…</p>
+  </div>
+
+  <!-- Card grid -->
+  <div class="grid" id="grid" style="display:none"></div>
+
+</div>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────────── -->
+<script src="../js/api.js"></script>
+<script src="../js/index.js"></script>
+</body>
+</html>

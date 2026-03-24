@@ -1,0 +1,16 @@
+body {
+  background:#3c3c3c; color:white;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.card {
+  background:#2b2b2b; border:2px solid #555; color:white;
+}
+
+.card.best {
+  border:2px solid gold; box-shadow:0 0 12px gold;
+}
+
+.price-buy { color:#4caf50; font-weight:bold; }
+.price-sell { color:#ff5252; font-weight:bold; }
+.profit { font-weight:bold; color:#ffd700; }

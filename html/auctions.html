@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MercadoBazaar – Auction House</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/minecraft.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/auctions.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- ── API KEY MODAL ──────────────────────────────────────────── -->
+<div class="key-overlay" id="keyOverlay">
+  <div class="key-box">
+    <h2>🔑 Hypixel API Key</h2>
+    <p class="subtitle">
+      Needed to load live Auction House data.<br>
+      Get yours in-game: <code>/api new</code>
+    </p>
+    <input id="keyInput" type="text"
+      placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      spellcheck="false" autocomplete="off">
+    <button onclick="submitKey()">Connect to Hypixel</button>
+    <p class="fine-print">
+      Your key is stored only in your browser's localStorage.<br>
+      It is sent exclusively to api.hypixel.net.
+    </p>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ─────────────────────────────────────────────── -->
+<div class="nav">
+  <h2>MercadoBazaar</h2>
+  <div>
+    <a href="index.html">Top Daily</a>
+    <a href="auctions.html">Auctions</a>
+    <a href="about.html">About</a>
+  </div>
+</div>
+
+<!-- ── PAGE CONTENT ───────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <h1>Auction House</h1>
+    <div class="topbar-controls">
+      <input id="search" type="text" placeholder="Search auctions…">
+      <select id="sortSelect">
+        <option value="endSoon">Ending Soon</option>
+        <option value="bid">Highest Bid</option>
+        <option value="startBid">Lowest Start</option>
+        <option value="name">Alphabetical</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="filter-row" id="filterRow">
+    <span class="filter-chip active" data-cat="all" onclick="setCategory('all', this)">All</span>
+    <span class="filter-chip" data-cat="weapon" onclick="setCategory('weapon', this)">⚔ Weapons</span>
+    <span class="filter-chip" data-cat="armor" onclick="setCategory('armor', this)">🛡 Armor</span>
+    <span class="filter-chip" data-cat="accessories" onclick="setCategory('accessories', this)">💍 Accessories</span>
+    <span class="filter-chip" data-cat="blocks" onclick="setCategory('blocks', this)">🧱 Blocks</span>
+    <span class="filter-chip" data-cat="misc" onclick="setCategory('misc', this)">📦 Misc</span>
+    <span class="filter-chip bin-active" id="binChip" onclick="toggleBin()">⚡ BIN Only</span>
+  </div>
+
+  <!-- Live status -->
+  <div class="status-bar" id="statusBar" style="display:none">
+    <span id="statusText"></span>
+    <div class="status-actions">
+      <button class="status-btn" onclick="loadAuctions(currentPage)">↺ Refresh</button>
+      <button class="status-btn" onclick="showKeyModal()">⚙ Change Key</button>
+    </div>
+  </div>
+
+  <div class="results-count" id="resultsCount" style="display:none"></div>
+
+  <!-- Loading / error -->
+  <div id="loadingArea" class="loading-area" style="display:none">
+    <div class="spinner"></div>
+    <p>Loading Auction House…</p>
+  </div>
+
+  <!-- Card grid -->
+  <div class="grid" id="grid" style="display:none"></div>
+
+  <!-- Pagination -->
+  <div class="pagination" id="pagination" style="display:none">
+    <button class="pag-btn" id="prevBtn" onclick="loadAuctions(currentPage - 1)">← Prev</button>
+    <span class="pag-info" id="pageInfo"></span>
+    <button class="pag-btn" id="nextBtn" onclick="loadAuctions(currentPage + 1)">Next →</button>
+  </div>
+
+</div>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────────── -->
+<script src="../js/api.js"></script>
+<script src="../js/auctions.js"></script>
+</body>
+</html>

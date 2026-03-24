@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About MercadoBazaar</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/minecraft.css">
+<link rel="stylesheet" href="../css/about.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+<h2>MercadoBazaar</h2>
+<div>
+<a href="index.html">Top Daily</a>
+<a href="auctions.html">Auctions</a>
+<a href="about.html">About</a>
+</div>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="container about-container">
+
+<div class="about-hero">
+<h1>About MercadoBazaar</h1>
+<p>
+A Minecraft-style marketplace tracker inspired by the Hypixel Bazaar and Auction House.
+Built to analyze prices, profits, and trends for smarter trading.
+</p>
+</div>
+
+<div class="about-grid">
+
+<!-- PROJECT CARD -->
+<div class="about-card">
+<img src="../Images/logo.png" alt="Project Logo">
+<h3>The Project</h3>
+<p>
+MercadoBazaar helps players track buy prices, sell prices, profit margins,
+auction flips, and item trends. Designed as a responsive web dashboard.
+</p>
+</div>
+
+<!-- FEATURES CARD -->
+<div class="about-card">
+<img src="../Images_bazaar/Diamond_Minecraft.webp">
+<h3>Features</h3>
+<p>
+- Bazaar price tracking  
+- Auction flip finder  
+- Profit margin sorting  
+- Item lookup graphs  
+- Search and filters  
+- Minecraft-themed UI  
+</p>
+</div>
+
+<!-- AUTHOR CARD -->
+<div class="about-card">
+<img src="../images_general/Profile_picture.jpg">
+<h3>Author</h3>
+<p>
+Created by <strong>Juan Jose Caicedo Medellin</strong>  
+Sytems engineering student passionate about data science,
+web development, and game economy analytics.
+</p>
+</div>
+
+<!-- FUTURE CARD -->
+<div class="about-card">
+<img src="../Images_bazaar/Emerald_Minecraft.webp">
+<h3>Future Plans</h3>
+<p>
+• Real Hypixel API prices  
+• Interactive charts  
+• Favorite items  
+• Mobile app version  
+• AI trading recommendations  
+</p>
+</div>
+
+</div>
+
+<!-- Q&A SECTION -->
+<div class="qa-section">
+  <h2>Common Questions</h2>
+
+  <div class="qa-item">
+    <div class="qa-q">What is Hypixel?</div>
+    <div class="qa-a">Hypixel is the largest Minecraft multiplayer server in the world. It hosts dozens of game modes, the most popular being <strong>SkyBlock</strong>, a persistent RPG where players build islands, gather resources, and trade with each other.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What is SkyBlock?</div>
+    <div class="qa-a">SkyBlock is a game mode where you start on a tiny floating island and progress by farming, mining, slaying monsters, and trading. Over time you unlock better gear, skills, and access to a full player-driven economy.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What is the Bazaar?</div>
+    <div class="qa-a">The Bazaar is SkyBlock's stock-market-style trading system. Players place <strong>buy orders</strong> (bids) or <strong>sell orders</strong> (asks) for resources like iron, diamonds, and enchanted materials. Orders fill automatically when a matching price is found, similar to a real financial exchange.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What is the Auction House?</div>
+    <div class="qa-a">The Auction House is where players list unique items (enchanted gear, rare drops, cosmetics) for other players to bid on or buy outright. Unlike the Bazaar, each listing is one-of-a-kind and has a countdown timer.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What does "flipping" mean?</div>
+    <div class="qa-a">Flipping means placing a buy order at the current bid price and a sell order at the current ask price simultaneously. When both orders fill, you keep the difference (the <strong>spread</strong>) as profit, without ever leaving the menu.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What is the spread / flip margin?</div>
+    <div class="qa-a">The spread is the gap between the lowest ask (what sellers want) and the highest bid (what buyers offer). For example, if the ask is 102 coins and the bid is 100 coins, the spread is 2 coins per item. MercadoBazaar sorts by this margin to find the best flipping opportunities.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What is an API key and why do I need one?</div>
+    <div class="qa-a">Hypixel requires an API key to access live market data. It is free: just join the Hypixel server in Minecraft and type <code>/api new</code>. Your key is stored only in your browser and is sent exclusively to <strong>api.hypixel.net</strong>. MercadoBazaar never sees it.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">What currency is used?</div>
+    <div class="qa-a">SkyBlock uses <strong>coins</strong>, an in-game currency you earn by completing quests, selling items, or trading. Coins have no real-world value, but within the game some items trade for hundreds of millions of coins.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+<p>MercadoBazaar © 2026</p>
+</div>
+
+</div>
+
+</body>
+</html>
