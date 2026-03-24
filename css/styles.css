@@ -135,65 +135,96 @@ font-size:14px;
 }
 
 /* =============================== */
-/* MOBILE SETTINGS */
+/* RESPONSIVE BREAKPOINTS          */
 /* =============================== */
 
+/* ── Tablet: 3 columns ─────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ── Mobile: 2 columns ─────────── */
 @media (max-width: 768px) {
 
-/* ---------- GRID: 2 per row ---------- */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    padding: 15px;
-}
+  .container {
+    padding: 12px;
+  }
 
-.card {
-    padding: 18px;
-    font-size: 1rem;
-}
-
-.card img {
-    width: 100%;
-    height: auto;
-}
-
-/* ---------- BIGGER SEARCH BAR ---------- */
-.search-box input {
-    font-size: 1.2rem;
+  /* Nav */
+  .nav {
     padding: 12px 14px;
-    border-radius: 10px;
-}
-
-.search-box button {
-    font-size: 1.2rem;
-    padding: 12px 18px;
-    border-radius: 10px;
-}
-
-/* ---------- BIGGER DROPDOWN ---------- */
-.sort-dropdown select {
-    font-size: 1.2rem;
-    padding: 12px 14px;
-    border-radius: 10px;
-}
-
-.sort-dropdown button {
-    font-size: 1.2rem;
-    padding: 12px 18px;
-    border-radius: 10px;
-}
-
-/* ---------- NAVBAR SPACING ---------- */
-.navbar {
-    flex-direction: column;
-    align-items: stretch;
     gap: 10px;
+  }
+
+  .nav h2 {
+    font-size: 16px;
+  }
+
+  .nav a {
+    font-size: 13px;
+    margin-left: 10px;
+  }
+
+  /* Grid: 2 columns */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* Cards */
+  .card {
+    padding: 12px 10px;
+    min-height: unset;
+    border-radius: 10px;
+  }
+
+  .card img {
+    max-height: 120px;
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-size: 13px;
+    margin: 6px 0 4px;
+  }
+
+  .card p {
+    font-size: 12px;
+    margin: 2px 0;
+  }
+
 }
 
-.navbar a {
-    padding: 10px;
-    font-size: 1.1rem;
-}
+/* ── Small phone: 1 column ─────── */
+@media (max-width: 420px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 0 12px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .card img {
+    grid-row: 1 / 5;
+    max-height: 80px;
+    margin-bottom: 0;
+  }
+
+  .card h3 {
+    font-size: 13px;
+    margin: 0 0 2px;
+  }
 
 }

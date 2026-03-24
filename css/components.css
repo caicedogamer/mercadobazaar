@@ -207,3 +207,64 @@
   color: #666;
   font-size: 15px;
 }
+
+/* ════════════════════════════════════════════
+   MOBILE OVERRIDES
+════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  /* Topbar stacks vertically */
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+  }
+
+  .topbar-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .topbar input,
+  .topbar select {
+    width: 100%;
+    font-size: 16px;   /* prevents iOS zoom */
+    padding: 12px 14px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  /* Status bar */
+  .status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .status-actions {
+    gap: 8px;
+  }
+
+  .status-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* Key modal */
+  .key-box {
+    padding: 28px 20px;
+  }
+
+  /* Order preview text */
+  .order-buy,
+  .order-sell {
+    font-size: 10px;
+  }
+
+}
