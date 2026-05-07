@@ -9,30 +9,6 @@ let catFilter   = "all";
 let binOnly     = false;
 
 /* ════════════════════════════════════════════
-   API KEY MODAL
-════════════════════════════════════════════ */
-function showKeyModal() {
-  document.getElementById("keyInput").value = API.getKey();
-  document.getElementById("keyOverlay").style.display = "flex";
-}
-
-function hideKeyModal() {
-  document.getElementById("keyOverlay").style.display = "none";
-}
-
-function submitKey() {
-  const val = document.getElementById("keyInput").value.trim();
-  if (!val) { alert("Please enter your API key."); return; }
-  API.setKey(val);
-  hideKeyModal();
-  loadAuctions(0);
-}
-
-document.getElementById("keyInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") submitKey();
-});
-
-/* ════════════════════════════════════════════
    DATA LOADING
 ════════════════════════════════════════════ */
 async function loadAuctions(page) {
@@ -43,39 +19,64 @@ async function loadAuctions(page) {
   document.getElementById("pagination").style.display   = "none";
   document.getElementById("resultsCount").style.display = "none";
   document.getElementById("loadingArea").style.display  = "block";
-  document.getElementById("loadingArea").innerHTML = `
-    <div class="spinner"></div><p>Loading Auction House (page ${page + 1})…</p>`;
+
+  const loadingArea = document.getElementById("loadingArea");
+  loadingArea.innerHTML = "";
+  const spinner = document.createElement("div");
+  spinner.className = "spinner";
+  const msg = document.createElement("p");
+  msg.textContent = `Loading Auction House (page ${page + 1})…`;
+  loadingArea.append(spinner, msg);
 
   try {
     pageData    = await API.fetchAuctions(page);
     currentPage = pageData.page;
 
-    document.getElementById("loadingArea").style.display  = "none";
+    loadingArea.style.display = "none";
     document.getElementById("grid").style.display         = "grid";
     document.getElementById("statusBar").style.display    = "flex";
     document.getElementById("pagination").style.display   = "flex";
     document.getElementById("resultsCount").style.display = "block";
 
-    const ts = new Date().toLocaleTimeString();
-    document.getElementById("statusText").innerHTML =
-      `<span class="live-dot">●</span> LIVE &nbsp;·&nbsp;` +
-      `${pageData.totalAuctions.toLocaleString()} auctions &nbsp;·&nbsp; updated ${ts}`;
+    const ts  = new Date().toLocaleTimeString();
+    const dot = document.createElement("span");
+    dot.className = "live-dot";
+    dot.textContent = "●";
+    const statusText = document.getElementById("statusText");
+    statusText.textContent = "";
+    statusText.append(dot, ` LIVE · ${pageData.totalAuctions.toLocaleString()} auctions · updated ${ts}`);
 
     applyAndRender();
 
   } catch (err) {
-    if (err.code === "NO_KEY" || err.code === "INVALID_KEY") {
-      document.getElementById("loadingArea").style.display = "none";
-      showKeyModal();
-      if (err.code === "INVALID_KEY") alert("⚠️ Invalid API key. Please re-enter.");
+    loadingArea.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.className = "error-box";
+
+    const h3  = document.createElement("h3");
+    h3.textContent = "Failed to load Auctions";
+
+    const p   = document.createElement("p");
+    p.textContent = err.message;
+
+    const btn = document.createElement("button");
+    btn.className = "btn-retry";
+    btn.textContent = "↺ Retry";
+    btn.onclick = () => loadAuctions(currentPage);
+
+    if (err.code === "RATE_LIMIT" || err.code === "UNAVAILABLE") {
+      const hint = document.createElement("p");
+      hint.style.cssText = "font-size:12px;color:#888;margin-top:6px";
+      hint.textContent = err.code === "RATE_LIMIT"
+        ? "You are being rate-limited. Wait a minute before retrying."
+        : "The Hypixel API is temporarily down. Try again in a few minutes.";
+      box.append(h3, p, hint, btn);
     } else {
-      document.getElementById("loadingArea").innerHTML = `
-        <div class="error-box">
-          <h3>Failed to load Auctions</h3>
-          <p>${err.message}</p>
-          <button class="btn-retry" onclick="loadAuctions(currentPage)">↺ Retry</button>
-        </div>`;
+      box.append(h3, p, btn);
     }
+
+    loadingArea.append(box);
   }
 }
 
@@ -90,7 +91,10 @@ function render(list) {
   grid.innerHTML = "";
 
   if (!list.length) {
-    grid.innerHTML = `<p class="no-results">No auctions match your filters.</p>`;
+    const p = document.createElement("p");
+    p.className = "no-results";
+    p.textContent = "No auctions match your filters.";
+    grid.appendChild(p);
     return;
   }
 
@@ -104,24 +108,44 @@ function render(list) {
     const ms      = item.end - Date.now();
     const timeStr = API.fmtTimeLeft(item.end);
     const urgent  = ms < 3_600_000 && ms > 0;
+    const color   = API.tierColor(item.tier);
 
-    const tierColor = API.tierColor(item.tier);
-    const binTag    = item.bin ? `<span class="bin-tag">BIN</span>` : "";
+    // Tier badge
+    const badge = document.createElement("span");
+    badge.className = "tier-badge";
+    badge.style.cssText = `color:${color};border:1px solid ${color};background:${color}18`;
+    badge.textContent = item.tier;
 
-    card.innerHTML = `
-      <span class="tier-badge" style="color:${tierColor};border:1px solid ${tierColor};background:${tierColor}18">
-        ${item.tier}
-      </span>
-      <h3>
-        <a href="/html/item.html?item=${encodeURIComponent(item.id)}&type=auction">${item.displayName}</a>
-        ${binTag}
-      </h3>
-      <p class="price-buy">Bid: ${API.fmt(item.bid)} coins</p>
-      <p class="price-sell">Start: ${API.fmt(item.startBid)} coins</p>
-      <p class="time-left ${urgent ? "urgent" : ""}">⏱ ${timeStr}</p>
-      <p class="vol-info">${item.category}</p>
-    `;
-    card.prepend(img);
+    // Title row
+    const h3   = document.createElement("h3");
+    const link = document.createElement("a");
+    link.href  = `/html/item.html?item=${encodeURIComponent(item.id)}&type=auction`;
+    link.textContent = item.displayName;
+    h3.appendChild(link);
+    if (item.bin) {
+      const binTag = document.createElement("span");
+      binTag.className = "bin-tag";
+      binTag.textContent = "BIN";
+      h3.appendChild(binTag);
+    }
+
+    const pBid   = document.createElement("p");
+    pBid.className = "price-buy";
+    pBid.textContent = `Bid: ${API.fmt(item.bid)} coins`;
+
+    const pStart = document.createElement("p");
+    pStart.className = "price-sell";
+    pStart.textContent = `Start: ${API.fmt(item.startBid)} coins`;
+
+    const pTime  = document.createElement("p");
+    pTime.className = `time-left${urgent ? " urgent" : ""}`;
+    pTime.textContent = `⏱ ${timeStr}`;
+
+    const pCat   = document.createElement("p");
+    pCat.className = "vol-info";
+    pCat.textContent = item.category;
+
+    card.append(img, badge, h3, pBid, pStart, pTime, pCat);
     grid.appendChild(card);
   });
 
@@ -200,9 +224,4 @@ document.getElementById("search").addEventListener("input", e => {
 /* ════════════════════════════════════════════
    INIT
 ════════════════════════════════════════════ */
-if (API.hasKey()) {
-  hideKeyModal();
-  loadAuctions(0);
-} else {
-  document.getElementById("keyOverlay").style.display = "flex";
-}
+loadAuctions(0);

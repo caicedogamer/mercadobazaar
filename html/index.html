@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>MercadoBazaar – Bazaar Market</title>
@@ -12,35 +12,13 @@
 </head>
 <body>
 
-<!-- ── API KEY MODAL ──────────────────────────────────────────── -->
-<div class="key-overlay" id="keyOverlay">
-  <div class="key-box">
-    <h2>🔑 Hypixel API Key</h2>
-    <p class="subtitle">
-      Needed to load live Bazaar prices.<br>
-      Get yours in-game: <code>/api new</code>
-    </p>
-    <input
-      id="keyInput"
-      type="text"
-      placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-      spellcheck="false"
-      autocomplete="off"
-    >
-    <button onclick="submitKey()">Connect to Hypixel</button>
-    <p class="fine-print">
-      Your key is stored only in your browser's localStorage.<br>
-      It is sent exclusively to api.hypixel.net.
-    </p>
-  </div>
-</div>
-
 <!-- ── NAVIGATION ─────────────────────────────────────────────── -->
 <div class="nav">
   <h2>MercadoBazaar</h2>
   <div>
     <a href="index.html">Top Daily</a>
     <a href="auctions.html">Auctions</a>
+    <a href="watchlist.html">Watchlist</a>
     <a href="about.html">About</a>
   </div>
 </div>
@@ -70,7 +48,6 @@
     <span id="statusText"></span>
     <div class="status-actions">
       <button class="status-btn" onclick="loadBazaar()">↺ Refresh</button>
-      <button class="status-btn" onclick="showKeyModal()">⚙ Change Key</button>
     </div>
   </div>
 

@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "MercadoBazaar Watchlist API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "created_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('status ok', () => pm.expect(b.status).to.eql('ok'));",
+        "pm.test('api name correct', () => pm.expect(b.api).to.eql('MercadoBazaar Watchlist API'));"
+      ]}}]
+    },
+    {
+      "name": "02 - List All Items",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/watchlist"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('Response is array', () => pm.expect(b).to.be.an('array'));",
+        "pm.test('Items have required fields', () => {",
+        "  if (b.length > 0) {",
+        "    const item = b[0];",
+        "    pm.expect(item).to.have.all.keys('id','item_name','hypixel_id','buy_price','sell_price','buy_order','sell_order','created_at','updated_at');",
+        "  }",
+        "});"
+      ]}}]
+    },
+    {
+      "name": "03 - Search Match Found",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/watchlist?search=diamond",
+          "query": [{ "key": "search", "value": "diamond" }]
+        }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('Returns array', () => pm.expect(b).to.be.an('array'));",
+        "pm.test('Results contain search term', () => {",
+        "  b.forEach(item => {",
+        "    const match = item.item_name.toLowerCase().includes('diamond') || item.hypixel_id.toLowerCase().includes('diamond');",
+        "    pm.expect(match).to.be.true;",
+        "  });",
+        "});"
+      ]}}]
+    },
+    {
+      "name": "04 - Search No Match",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/watchlist?search=zzzznotreal",
+          "query": [{ "key": "search", "value": "zzzznotreal" }]
+        }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Empty array', () => pm.expect(pm.response.json()).to.eql([]));"
+      ]}}]
+    },
+    {
+      "name": "05 - Get One Item",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/watchlist/1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('Has id 1', () => pm.expect(b.id).to.eql(1));",
+        "pm.test('Has all price fields', () => pm.expect(b).to.include.all.keys('buy_price','sell_price','buy_order','sell_order'));"
+      ]}}]
+    },
+    {
+      "name": "06 - Get Item Not Found",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/watchlist/999999"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 404', () => pm.response.to.have.status(404));"
+      ]}}]
+    },
+    {
+      "name": "07 - Create Item",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/watchlist",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"item_name\": \"Test Ruby\",\n  \"hypixel_id\": \"TEST_RUBY\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 201', () => pm.response.to.have.status(201));",
+        "const b = pm.response.json();",
+        "pm.test('Has id', () => pm.expect(b.id).to.be.a('number'));",
+        "pm.test('item_name matches', () => pm.expect(b.item_name).to.eql('Test Ruby'));",
+        "pm.test('hypixel_id matches', () => pm.expect(b.hypixel_id).to.eql('TEST_RUBY'));",
+        "pm.test('price fields are null', () => {",
+        "  pm.expect(b.buy_price).to.be.null;",
+        "  pm.expect(b.sell_price).to.be.null;",
+        "  pm.expect(b.buy_order).to.be.null;",
+        "  pm.expect(b.sell_order).to.be.null;",
+        "});",
+        "pm.collectionVariables.set('created_id', b.id);"
+      ]}}]
+    },
+    {
+      "name": "08 - Update Item",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/watchlist/{{created_id}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"item_name\": \"Test Ruby Renamed\",\n  \"hypixel_id\": \"TEST_RUBY_V2\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('item_name updated', () => pm.expect(b.item_name).to.eql('Test Ruby Renamed'));",
+        "pm.test('hypixel_id updated', () => pm.expect(b.hypixel_id).to.eql('TEST_RUBY_V2'));"
+      ]}}]
+    },
+    {
+      "name": "09 - Delete Item",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/watchlist/{{created_id}}"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Deleted message', () => pm.expect(pm.response.json().message).to.include('deleted'));"
+      ]}}]
+    },
+    {
+      "name": "10 - Confirm Deleted",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/watchlist/{{created_id}}"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 404 after delete', () => pm.response.to.have.status(404));"
+      ]}}]
+    },
+    {
+      "name": "11 - Validation Missing Fields",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/watchlist",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "const b = pm.response.json();",
+        "pm.test('Has errors object', () => pm.expect(b).to.have.property('errors'));",
+        "pm.test('item_name error present', () => pm.expect(b.errors).to.have.property('item_name'));",
+        "pm.test('hypixel_id error present', () => pm.expect(b.errors).to.have.property('hypixel_id'));"
+      ]}}]
+    },
+    {
+      "name": "12 - Validation Field Too Long",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/watchlist",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"item_name\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"hypixel_id\": \"X\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "pm.test('item_name max error', () => pm.expect(pm.response.json().errors).to.have.property('item_name'));"
+      ]}}]
+    },
+    {
+      "name": "13 - Verify Prices Populated",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/watchlist?search=ENCHANTED_DIAMOND",
+          "query": [{ "key": "search", "value": "ENCHANTED_DIAMOND" }]
+        }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const b = pm.response.json();",
+        "pm.test('At least one result', () => pm.expect(b.length).to.be.above(0));",
+        "pm.test('buy_price is a number', () => pm.expect(b[0].buy_price).to.be.a('number'));",
+        "pm.test('sell_price is a number', () => pm.expect(b[0].sell_price).to.be.a('number'));"
+      ]}}]
+    },
+    {
+      "name": "14 - Invalid Method",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/watchlist/1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 405', () => pm.response.to.have.status(405));"
+      ]}}]
+    }
+  ]
+}

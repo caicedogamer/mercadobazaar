@@ -113,6 +113,15 @@
   margin: 18px 0 10px;
 }
 
+.sim-note {
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #555;
+  font-style: italic;
+  margin-left: 6px;
+}
+
 /* ── ITEM ERROR ─────────────────────────── */
 .item-error {
   text-align: center;

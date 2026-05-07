@@ -49,15 +49,14 @@ const CHART_DEFAULTS = {
 };
 
 /* ════════════════════════════════════════════
-   GENERATE SIMULATED HISTORY
-   Hypixel's API doesn't expose historical data
-   directly. We simulate a plausible trend around
-   the current price using the weekly moving average
-   as a second anchor point.
-   ─────────────────────────────────────────────
-   For real historical data, connect a third-party
-   price tracker (e.g. sky.coflnet.com) and replace
-   buildHistory() with an API call.
+   SIMULATED HISTORY
+   Hypixel's v2 API does not expose historical
+   price data. The chart below shows an estimated
+   trend extrapolated from the current price and
+   weekly moving average — it is NOT real history.
+   The chart subtitle in the UI makes this clear.
+   For real history, replace buildHistory() with
+   a call to a third-party tracker (e.g. sky.coflnet.com).
 ════════════════════════════════════════════ */
 function buildHistory(data, timeframe, graphType) {
 
@@ -299,30 +298,32 @@ async function loadItem() {
     refreshCharts();
 
   } catch (err) {
-    document.getElementById("boxLoading").innerHTML = `
-      <div class="item-error">
-        <h3>❌ ${err.message}</h3>
-        <p>Could not load data for <strong>${API.idToDisplayName(itemId)}</strong>.</p>
-        <p style="margin-top:10px">
-          ${!API.hasKey()
-            ? `<a href="/html/index.html" style="color:#4caf50">← Go back and enter your API key</a>`
-            : `<button onclick="loadItem()" style="padding:8px 20px;border:none;background:#4caf50;color:#fff;border-radius:6px;cursor:pointer">↺ Retry</button>`}
-        </p>
-      </div>`;
+    const box = document.getElementById("boxLoading");
+    box.innerHTML = "";
+
+    const errDiv = document.createElement("div");
+    errDiv.className = "item-error";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = `❌ ${err.message}`;
+
+    const p1 = document.createElement("p");
+    p1.textContent = `Could not load data for ${API.idToDisplayName(itemId)}.`;
+
+    const p2 = document.createElement("p");
+    p2.style.marginTop = "10px";
+    const btn = document.createElement("button");
+    btn.style.cssText = "padding:8px 20px;border:none;background:#4caf50;color:#fff;border-radius:6px;cursor:pointer";
+    btn.textContent = "↺ Retry";
+    btn.onclick = loadItem;
+    p2.appendChild(btn);
+
+    errDiv.append(h3, p1, p2);
+    box.appendChild(errDiv);
   }
 }
 
 /* ════════════════════════════════════════════
-   INIT
+   INIT  — v2 bazaar endpoint is public, no key needed
 ════════════════════════════════════════════ */
-if (API.hasKey()) {
-  loadItem();
-} else {
-  // No key — redirect to index which will prompt for it
-  document.getElementById("boxLoading").innerHTML = `
-    <div class="item-error">
-      <h3>No API Key</h3>
-      <p>Please enter your Hypixel API key first.</p>
-      <a href="/html/index.html" style="color:#4caf50;display:block;margin-top:12px">← Return to Market</a>
-    </div>`;
-}
+loadItem();
